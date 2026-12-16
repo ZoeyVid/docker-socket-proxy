@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM haproxy:3.5.0-alpine3.25@sha256:2a67d86ce73536e5ff9dce6aca0c3fedfc16317d6925ea0ac20e368186074c48
+FROM haproxy:3.5.0-alpine3.25@sha256:e2f143f24f03c0139b94fb8a5bc833e8921c895baec9eb598b643924d51c2e68
 USER 0:0
 RUN apk upgrade --no-cache -a && \
     apk add --no-cache tzdata tini openssl su-exec curl && \
