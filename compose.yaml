@@ -2,9 +2,9 @@ name: docker-socket-proxy
 services:
   dockerproxy:
     container_name: dockerproxy
-    restart: unless-stopped
     image: zoeyvid/docker-socket-proxy:latest # or ghcr.io/zoeyvid/docker-socket-proxy:latest
     pull_policy: always
+    restart: unless-stopped
     network_mode: bridge
     ports:
       - "127.0.0.1:2375:2375"
@@ -17,9 +17,9 @@ services:
       - SETUID
     security_opt:
       - no-new-privileges=true
-    tmpfs:
-      - /tmp
-    volumes:
-      - "/var/run/docker.sock:/var/run/docker.sock:ro"
     environment:
       TZ: Europe/Berlin
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+    tmpfs:
+      - /tmp
